@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/analytics.js"></script>
+<title>ออกแบบครัวร้านอาหาร ครบวงจร ออกแบบ จัดหา ติดตั้ง | Kitchen Setup — PenguinX</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="/fonts/anuphan.css">
+<style>
+  :root{
+    --bg:#0a0a0a;--bg-2:#141413;--ink:#f4f1ea;--ink-mute:#8a8680;
+    --accent:#dba93a;--line:rgba(244,241,234,0.1);--line-soft:rgba(244,241,234,0.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Anuphan',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+
+  /* === TOP BAR === */
+  .pg-nav{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;border-bottom:1px solid var(--line)}
+  .pg-back{color:var(--ink-mute);text-decoration:none;font-size:13px;letter-spacing:0.05em;display:inline-flex;align-items:center;gap:8px;transition:color 0.2s ease}
+  .pg-back:hover{color:var(--accent)}
+  .pg-pillar{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-mute)}
+  .pg-pillar b{color:var(--accent);font-weight:600}
+
+  /* === HERO === */
+  .pg-hero{padding:120px 40px 80px;border-bottom:1px solid var(--line)}
+  .pg-hero-grid{display:grid;grid-template-columns:1fr 320px;gap:80px;max-width:1600px;margin:0 auto;align-items:end}
+  .pg-hero-title{font-size:clamp(56px,9vw,160px);font-weight:600;line-height:0.92;letter-spacing:-0.045em}
+  .pg-hero-title .light{color:var(--ink-mute);font-weight:300;font-style:italic}
+  .pg-hero-title .accent{color:var(--accent)}
+  .pg-meta{display:flex;flex-direction:column;gap:24px;padding-bottom:12px}
+  .pg-meta-block{display:grid;grid-template-columns:90px 1fr;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+  .pg-meta-block:last-child{border-bottom:none}
+  .pg-meta-label{font-size:11px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.15em;padding-top:3px}
+  .pg-meta-value{font-size:14px;color:var(--ink);line-height:1.5}
+
+  /* === COVER === */
+  .pg-cover{width:100%;aspect-ratio:21/9;background:#222 center/cover no-repeat}
+  .pg-cover-caption{padding:14px 40px;font-size:12px;color:var(--ink-mute);display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+
+  /* === VALUE-PROP === */
+  .vp{padding:56px 40px 40px;max-width:1600px;margin:0 auto}
+  .vp-head{margin-bottom:32px;padding-bottom:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px}
+  .vp-num{font-size:11px;color:var(--ink-mute);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px}
+  .vp-title{font-size:clamp(36px,5vw,72px);font-weight:600;line-height:1;letter-spacing:-0.035em}
+  .vp-title .light{color:var(--ink-mute);font-weight:300;font-style:italic}
+  .vp-title .accent{color:var(--accent)}
+  .vp-tag{font-size:11px;color:var(--accent);border:1px solid rgba(219,169,58,0.4);padding:6px 14px;border-radius:100px;letter-spacing:0.12em;text-transform:uppercase}
+  .vp-body{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+  .vp-img{width:100%;aspect-ratio:4/3;background:#1a1a18 center/cover no-repeat;border-radius:2px;overflow:hidden;position:relative}
+  .vp-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .vp-img-cap{position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.7) 100%);font-size:12px;color:var(--ink-mute);display:flex;justify-content:space-between}
+  .vp-text{display:flex;flex-direction:column;gap:24px}
+  .vp-lead{font-size:clamp(17px,1.5vw,22px);line-height:1.5;color:var(--ink);letter-spacing:-0.015em;font-weight:400}
+  .vp-lead em{color:var(--accent);font-style:normal;font-weight:500}
+  .vp-benefits{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .vp-benefit{padding:16px 0;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:start}
+  .vp-benefit:last-child{border-bottom:none}
+  .vp-b-num{font-size:14px;color:var(--accent);font-weight:600;letter-spacing:0.05em;padding-top:2px}
+  .vp-b-h{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:-0.01em}
+  .vp-b-d{font-size:13px;color:var(--ink-mute);line-height:1.5}
+  .vp-b-d a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+  /* === PROPERTIES GRID === */
+  .pg-section{padding:60px 40px 100px;max-width:1600px;margin:0 auto}
+  .pg-section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:24px}
+  .pg-section-num{font-size:11px;color:var(--ink-mute);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px}
+  .pg-section-title{font-size:clamp(28px,3vw,48px);font-weight:600;letter-spacing:-0.025em;line-height:1.05}
+  .pg-section-meta{font-size:12px;color:var(--ink-mute);letter-spacing:0.05em}
+  .pg-grid{display:grid;gap:20px}
+  .pg-grid.cols-5{grid-template-columns:repeat(5,1fr)}
+  .pg-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .pg-grid.cols-2{grid-template-columns:repeat(2,1fr);gap:32px}
+  .pg-item{text-decoration:none;color:inherit;display:block;cursor:pointer;transition:opacity 0.3s ease;position:relative}
+  .pg-item:hover{opacity:0.92}
+  .pg-item-img{width:100%;aspect-ratio:1/1;background:#1a1a18 center/cover no-repeat;margin-bottom:18px;overflow:hidden;border-radius:2px;position:relative}
+  .pg-grid.cols-2 .pg-item-img{aspect-ratio:1/1}
+  .pg-item-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 0.8s ease}
+  .pg-item:hover .pg-item-img img{transform:scale(1.04)}
+  .pg-track{display:flex;width:100%;height:100%;transition:transform 0.45s cubic-bezier(0.4,0,0.2,1)}
+  .pg-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover}
+  .pg-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(10,10,10,0.6);backdrop-filter:blur(8px);border:1px solid rgba(244,241,234,0.2);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.25s ease, background 0.2s ease;z-index:2;padding:0;font-family:inherit}
+  .pg-item-img:hover .pg-arrow{opacity:1}
+  .pg-arrow.prev{left:10px}
+  .pg-arrow.next{right:10px}
+  .pg-arrow:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  .pg-item{cursor:default}
+  .pg-item:hover{opacity:1}
+  /* คำบรรยายแต่ละการ์ดยาวไม่เท่ากัน ทำให้การ์ดเป็นคอลัมน์แล้วดันปุ่มลงล่างสุด
+     ปุ่มทั้งแถวจะได้อยู่ระดับเดียวกัน */
+  .pg-item{display:flex;flex-direction:column}
+  .pg-item-link{margin-top:auto;align-self:flex-start;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:11px 18px;border:1px solid rgba(244,241,234,0.24);border-radius:100px;
+    font-size:12.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;
+    transition:color 0.2s ease,border-color 0.2s ease,background 0.2s ease}
+  .pg-item-sub{margin-bottom:18px}
+  .pg-item-link:hover{color:var(--accent);border-color:rgba(219,169,58,0.55);background:rgba(219,169,58,0.07)}
+  .pg-item-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  /* ตัวอักษรจีนกว้างเต็มช่องอยู่แล้ว ไม่ต้องถ่างเท่าตัวละติน */
+  html[lang^="zh"] .pg-item-link{letter-spacing:0.02em}
+  .pg-item-link .arrow{color:var(--accent);transition:transform 0.3s ease}
+  .pg-item-link:hover .arrow{transform:translate(3px,-3px)}
+  .pg-item-ext{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(10,10,10,0.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:14px;transition:all 0.3s ease;border:1px solid rgba(244,241,234,0.15)}
+  .pg-item:hover .pg-item-ext{background:var(--accent);color:var(--bg);border-color:var(--accent);transform:rotate(-45deg)}
+  .pg-item-tag{font-size:10px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:10px;font-weight:500}
+  .pg-item-title{font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-0.02em;margin-bottom:10px}
+  .pg-grid.cols-2 .pg-item-title{font-size:28px}
+  .pg-item-sub{font-size:13.5px;color:var(--ink-mute);line-height:1.5}
+  .pg-grid.cols-2 .pg-item-sub{font-size:15px}
+  .pg-item-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--ink-mute);letter-spacing:0.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+  .pg-item-foot .arrow{color:var(--accent);transition:transform 0.3s ease}
+  .pg-item:hover .pg-item-foot .arrow{transform:translate(3px,-3px)}
+
+  /* === STATS === */
+  .pg-stats{padding:48px 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .pg-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;max-width:1400px;margin:0 auto}
+  .pg-stat .num{font-size:clamp(28px,3vw,44px);font-weight:600;letter-spacing:-0.04em;line-height:1;color:var(--accent)}
+  .pg-stat .lbl{font-size:11px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.12em;margin-top:10px}
+
+  /* === NEXT === */
+  .pg-next{padding:120px 40px;border-top:1px solid var(--line);text-align:center}
+  .pg-next-tag{font-size:11px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:24px}
+  .pg-next-title{font-size:clamp(48px,7vw,120px);font-weight:600;line-height:0.95;letter-spacing:-0.04em;margin-bottom:32px}
+  .pg-next-title a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;transition:all 0.3s ease}
+  .pg-next-title a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  /* === RESPONSIVE === */
+  @media (max-width:1100px){
+    .pg-hero{padding:80px 32px 50px}
+    .pg-hero-grid{grid-template-columns:1fr;gap:48px}
+    .vp{padding:80px 32px 50px}
+    .vp-body{grid-template-columns:1fr;gap:48px}
+    .vp-img{aspect-ratio:16/10;max-height:560px}
+    .pg-section{padding:50px 32px 80px}
+    .pg-grid.cols-5{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:900px){
+    .vp-head,.pg-section-head{flex-direction:column;align-items:flex-start;gap:14px}
+    .vp-tag{align-self:flex-start;order:-1}
+    .pg-grid.cols-3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:700px){
+    .pg-hero{padding:60px 20px 40px}
+    .pg-cover-caption{padding:14px 20px}
+    .vp{padding:56px 20px 40px}
+    .vp-head{margin-bottom:32px;padding-bottom:18px}
+    .vp-num{font-size:10px}
+    .vp-title{font-size:34px;line-height:1.05}
+    .vp-tag{font-size:10px;padding:5px 12px}
+    .vp-body{gap:32px}
+    .vp-img{aspect-ratio:4/3}
+    .vp-img-cap{padding:14px 18px;font-size:11px}
+    .vp-lead{font-size:18px;line-height:1.45}
+    .vp-text{gap:24px}
+    .vp-benefit{grid-template-columns:32px 1fr;gap:14px;padding:18px 0}
+    .vp-b-num{font-size:13px}
+    .vp-b-h{font-size:15px;margin-bottom:4px}
+    .vp-b-d{font-size:13px;line-height:1.5}
+    .pg-section{padding:32px 0 80px}
+    .pg-section-head{padding:0 20px 18px;margin-bottom:24px}
+    .pg-section-num{font-size:10px}
+    .pg-section-title{font-size:28px}
+    .pg-section-meta{font-size:11px}
+    .pg-grid{grid-template-columns:none;display:flex;overflow-x:auto;overflow-y:hidden;gap:12px;padding:4px 20px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+    .pg-grid::-webkit-scrollbar{height:4px}
+    .pg-grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:100px}
+    .pg-item{flex:0 0 72%;min-width:240px;scroll-snap-align:start}
+    .pg-grid.cols-2 .pg-item{flex:0 0 80%}
+    .pg-item-img{aspect-ratio:1/1;margin-bottom:14px}
+    .pg-item-ext{width:32px;height:32px;font-size:12px;top:10px;right:10px}
+    .pg-item-tag{font-size:9px;margin-bottom:8px}
+    .pg-item-title{font-size:17px;margin-bottom:8px}
+    .pg-grid.cols-2 .pg-item-title{font-size:20px}
+    .pg-item-sub{font-size:12.5px;line-height:1.45}
+    .pg-grid.cols-2 .pg-item-sub{font-size:13px}
+    .pg-item-foot{margin-top:10px;padding-top:10px;font-size:10px}
+    .pg-stats{padding:40px 24px}
+    .pg-stats-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+    .pg-next{padding:80px 24px}
+  }
+  @media (max-width:420px){
+    .vp-title{font-size:28px}
+    .vp-lead{font-size:16px}
+    .pg-section-title{font-size:24px}
+    .pg-item{flex:0 0 80%}
+  }
+
+  /* บล็อกอ่านต่อ — หน้า pillar ไม่ได้โหลด styles.css จึงต้องมีกฎของตัวเอง */
+  .pg-related{padding:72px 32px 0;border-top:1px solid var(--line)}
+  .pg-related .news-grid{margin-top:36px}
+  .news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:36px 28px; }
+  @media (max-width:1100px){ .news-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .news-grid{ grid-template-columns:1fr; } }
+  .news-card{ display:flex; flex-direction:column; gap:16px; cursor:pointer; text-decoration:none; color:inherit; }
+  .news-card:hover .news-thumb{ filter:contrast(1.1) saturate(1.05); transform:scale(1.02); }
+  .news-card:hover .news-title{color:var(--accent)}
+  .news-thumb{ aspect-ratio:16/10; background-color:var(--bg-2); background-size:cover; background-position:center; border-radius:10px; overflow:hidden; border:1px solid var(--line); filter:contrast(1.05) saturate(0.95); transition:filter 0.5s ease, transform 0.5s ease; }
+  .news-meta{ display:flex; align-items:center; gap:10px; font-family:'Anuphan',sans-serif; font-size:11px; color:var(--accent); letter-spacing:0.18em; text-transform:uppercase; font-weight:600; }
+  .news-meta::before{ content:''; width:14px;height:1px; background:var(--accent); }
+  .news-title{ font-family:'Anuphan',sans-serif; font-size:18px; font-weight:600; letter-spacing:-0.02em; line-height:1.3; color:var(--ink); transition:color 0.3s ease; }
+  .news-read{ font-size:11px; color:var(--ink-mute); letter-spacing:0.12em; text-transform:uppercase; margin-top:-4px; }
+
+  /* หัวข้อภาษาญี่ปุ่น/จีน: ห้ามตัดกลางวลี (เหมือนใน styles.css — หน้านี้ไม่ได้โหลดไฟล์นั้น) */
+  html[lang="ja"] .nw, html[lang^="zh"] .nw{ white-space:nowrap; }
+  html[lang="ja"] :is(.vp-title,.section-title,.news-title,.pg-item-title),
+  html[lang^="zh"] :is(.vp-title,.section-title,.news-title,.pg-item-title){ word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
+
+  /* เกาหลี: ฟอนต์ฮันกึลและห้ามตัดกลางคำ (หน้านี้ไม่ได้โหลด styles.css) */
+  html[lang="ko"] *{ font-family:'Anuphan','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; }
+  html[lang="ko"] body{ word-break:keep-all; overflow-wrap:break-word; }
+  html[lang="ko"] :is(.label,.section-num,.clients-label,.shorts-num,.cta-eyebrow,.category,dt,h4,.ev-eyebrow,.ev-sec,.ev-chip,.pg-pillar,.vp-num,.vp-tag,.pg-section-num,.pg-item-tag,.pg-soon-badge,.lbl,.news-meta,.news-read,.pg-next-tag,.mono){letter-spacing:0.02em}
+
+  /* ฟอร์ม lead — คัดจาก styles.css (หน้านี้ไม่โหลด styles.css ทั้งไฟล์) */
+  .ks-form-wrap{padding:96px 40px;border-top:1px solid var(--line);text-align:center}
+  .ks-form-wrap .pg-section-title{margin:12px auto 0;max-width:900px}
+  .ks-note{margin:16px auto 0;max-width:640px;font-size:16px;line-height:1.7;color:rgba(244,241,234,0.72)}
+  .cta-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 36px;background:var(--accent);color:var(--bg);border-radius:100px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s ease}
+  .cta-btn:hover{transform:translateY(-2px)}
+  .cta-btn::after{content:'→'}
+  .lead-form input[type=hidden]{display:none}
+.lead-form{max-width:720px;margin:32px auto 0;text-align:left}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-mute)}
+.lead-form .lead-wide{grid-column:1/-1}
+.lead-form input,.lead-form textarea{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);font:inherit;font-size:15px;padding:13px 14px;resize:vertical;
+}
+.lead-form input:focus,.lead-form textarea:focus{outline:none;border-color:var(--accent)}
+.lead-form .cta-btn{border:0;cursor:pointer;font-family:inherit;display:flex;margin:24px auto 0}
+.lead-form .cta-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.lead-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead-status{min-height:1.4em;margin-top:14px;text-align:center;font-size:14px;color:var(--ink-mute)}
+.lead-status.is-ok{color:var(--accent)}
+.lead-status.is-err{color:#e8826a}
+.lead-alt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.lead-grid{grid-template-columns:1fr}}
+.lead-privacy{font-size:13px;margin-top:10px}
+.lead-form select{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:13px 14px;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-mute) 50%),linear-gradient(135deg,var(--ink-mute) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.lead-form select:focus{outline:none;border-color:var(--accent)}
+.lead-form select:invalid{color:var(--ink-mute)}
+  /* ผังครัวแทนรูป — ยังไม่มีรูปครัวจริงที่ใช้ได้ */
+  .pg-grid.cols-4{grid-template-columns:repeat(4,1fr);gap:32px}
+  @media (max-width:1100px){.pg-grid.cols-4{grid-template-columns:repeat(2,1fr)}}
+  /* มือถือ: เรียงลงมาเป็นแถวเดียว ไม่ต้องปัดซ้ายขวา */
+  @media (max-width:700px){.pg-grid.ks-stack{display:grid;grid-template-columns:1fr;overflow:visible;padding:0 20px;gap:28px}.pg-grid.ks-stack .pg-item{flex:none}#faq .pg-faq{margin-left:20px;margin-right:20px}}
+  .ks-plan{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .ks-plan svg{width:100%;height:auto;display:block}
+  .ks-plan-cap{margin-top:14px;font-size:13px;color:var(--ink-mute);display:flex;justify-content:space-between;gap:12px}
+</style>
+<meta name="description" content="รับออกแบบและวางระบบครัวร้านอาหารและคาเฟ่แบบครบวงจร ตั้งแต่ผังครัว ระบบแก๊ส ดูดควัน น้ำ ไฟ เลือกอุปกรณ์ จัดหา จนติดตั้ง ในสัญญาเดียว โดย PenguinX">
+<!-- หน้า landing ภาษาไทยอย่างเดียว (ตลาดไทย) ไม่มีหน้าคู่ภาษาอื่น จึงประกาศ hreflang แค่ตัวเอง -->
+<link rel="alternate" hreflang="th" href="https://www.penguinx.co/th/kitchen-setup/">
+<link rel="canonical" href="https://www.penguinx.co/th/kitchen-setup/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PenguinX">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="ออกแบบครัวร้านอาหาร ครบวงจร ออกแบบ จัดหา ติดตั้ง | Kitchen Setup — PenguinX">
+<meta property="og:description" content="รับออกแบบและวางระบบครัวร้านอาหารและคาเฟ่แบบครบวงจร ตั้งแต่ผังครัว ระบบแก๊ส ดูดควัน น้ำ ไฟ เลือกอุปกรณ์ จัดหา จนติดตั้ง ในสัญญาเดียว โดย PenguinX">
+<meta property="og:url" content="https://www.penguinx.co/th/kitchen-setup/">
+<meta property="og:image" content="https://www.penguinx.co/cover.JPG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ออกแบบครัวร้านอาหาร ครบวงจร ออกแบบ จัดหา ติดตั้ง | Kitchen Setup — PenguinX">
+<meta name="twitter:description" content="รับออกแบบและวางระบบครัวร้านอาหารและคาเฟ่แบบครบวงจร ตั้งแต่ผังครัว ระบบแก๊ส ดูดควัน น้ำ ไฟ เลือกอุปกรณ์ จัดหา จนติดตั้ง ในสัญญาเดียว โดย PenguinX">
+<meta name="twitter:image" content="https://www.penguinx.co/cover.JPG">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.penguinx.co/#organization",
+      "name": "PenguinX",
+      "url": "https://www.penguinx.co/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.penguinx.co/penguinx-logo.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.penguinx.co/#website",
+      "url": "https://www.penguinx.co/",
+      "name": "PenguinX",
+      "publisher": {
+        "@id": "https://www.penguinx.co/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.penguinx.co/th/kitchen-setup/#webpage",
+      "url": "https://www.penguinx.co/th/kitchen-setup/",
+      "name": "ออกแบบครัวร้านอาหาร ครบวงจร ออกแบบ จัดหา ติดตั้ง | Kitchen Setup — PenguinX",
+      "description": "รับออกแบบและวางระบบครัวร้านอาหารและคาเฟ่แบบครบวงจร ตั้งแต่ผังครัว ระบบแก๊ส ดูดควัน น้ำ ไฟ เลือกอุปกรณ์ จัดหา จนติดตั้ง ในสัญญาเดียว โดย PenguinX",
+      "inLanguage": "th",
+      "isPartOf": {
+        "@id": "https://www.penguinx.co/#website"
+      },
+      "about": {
+        "@id": "https://www.penguinx.co/th/kitchen-setup/#service"
+      },
+      "publisher": {
+        "@id": "https://www.penguinx.co/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.penguinx.co/th/kitchen-setup/#service",
+      "name": "Kitchen Setup",
+      "alternateName": "ออกแบบและติดตั้งครัวร้านอาหารครบวงจร",
+      "serviceType": "ออกแบบครัวร้านอาหาร",
+      "description": "รับออกแบบและวางระบบครัวร้านอาหารและคาเฟ่แบบครบวงจร ตั้งแต่ผังครัว ระบบแก๊ส ดูดควัน น้ำ ไฟ เลือกอุปกรณ์ จัดหา จนติดตั้ง ในสัญญาเดียว โดย PenguinX",
+      "url": "https://www.penguinx.co/th/kitchen-setup/",
+      "provider": {
+        "@id": "https://www.penguinx.co/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Thailand"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.penguinx.co/th/kitchen-setup/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ออกแบบครัวร้านอาหารราคาเท่าไหร่",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ขึ้นกับขนาดพื้นที่ เมนู และอุปกรณ์ที่ต้องใช้ เราประเมินราคาให้หลังคุยโจทย์และดูพื้นที่ครัวของคุณ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ครัวพื้นที่เล็กทำได้ไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ครัวยิ่งเล็กยิ่งต้องวางผังให้ดี เพราะทุกตารางเมตรมีต้นทุน บอกขนาดพื้นที่และเมนูมา แล้วเราจะบอกว่าทำอะไรได้บ้าง"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ใช้อุปกรณ์ครัวยี่ห้ออะไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เราทำงานร่วมกับพาร์ทเนอร์ผู้ผลิตอุปกรณ์ครัวเชิงพาณิชย์ และเลือกอุปกรณ์ตามเมนู ปริมาณการขาย และงบของคุณ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ช่วยให้ครัวผ่านเกณฑ์สุขาภิบาลอาหารไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เราออกแบบโดยคำนึงถึงเกณฑ์สุขาภิบาลอาหารตั้งแต่แรก เช่น อ่างล้างมือ ท่อระบายน้ำ และบ่อดักไขมัน ส่วนการตรวจและอนุญาตเป็นอำนาจของหน่วยงานท้องถิ่น"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ต่างจากร้านขายอุปกรณ์ครัวอย่างไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ร้านขายอุปกรณ์ขายเครื่อง เราดูทั้งครัว ตั้งแต่ผัง ระบบ อุปกรณ์ จนติดตั้ง ให้ทุกอย่างทำงานร่วมกันได้ และคุณคุยกับทีมเดียวตลอดโปรเจกต์"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.penguinx.co/th/kitchen-setup/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PenguinX",
+          "item": "https://www.penguinx.co/th/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kitchen Setup",
+          "item": "https://www.penguinx.co/th/kitchen-setup/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="pg-nav">
+  <a href="/th/" class="pg-back">← กลับไป PenguinX</a>
+  <div class="pg-pillar">สำหรับเจ้าของร้านอาหารและคาเฟ่ · <b>Kitchen Setup</b></div>
+</div>
+
+<section class="vp">
+  <div class="vp-head">
+    <div>
+      <div class="vp-num">01 / Kitchen Setup</div>
+      <h1 class="vp-title"><span class="accent">Kitchen Setup</span><br><span class="light">ออกแบบครัวร้านอาหาร<wbr> ครบวงจร</span></h1>
+    </div>
+    <div class="vp-tag">สำหรับคนกำลังเปิดร้านอาหารหรือคาเฟ่</div>
+  </div>
+  <div class="vp-body">
+    <div class="ks-plan">
+      <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ตัวอย่างผังครัวร้านอาหาร แบ่งโซนรับวัตถุดิบ เก็บ เตรียม ปรุง ส่งอาหาร และล้าง">
+  <g font-family="Anuphan, sans-serif" font-size="15" fill="#f4f1ea">
+    <rect x="10" y="10" width="620" height="380" rx="14" fill="none" stroke="rgba(244,241,234,0.25)" stroke-width="2"/>
+    <rect x="30" y="30" width="170" height="110" rx="10" fill="rgba(244,241,234,0.06)" stroke="rgba(244,241,234,0.2)"/>
+    <text x="115" y="80" text-anchor="middle">รับวัตถุดิบ</text><text x="115" y="104" text-anchor="middle" fill="#8a8680" font-size="12">Receiving</text>
+    <rect x="30" y="160" width="170" height="210" rx="10" fill="rgba(244,241,234,0.06)" stroke="rgba(244,241,234,0.2)"/>
+    <text x="115" y="255" text-anchor="middle">เก็บ / แช่เย็น</text><text x="115" y="279" text-anchor="middle" fill="#8a8680" font-size="12">Storage</text>
+    <rect x="220" y="30" width="190" height="160" rx="10" fill="rgba(244,241,234,0.06)" stroke="rgba(244,241,234,0.2)"/>
+    <text x="315" y="105" text-anchor="middle">เตรียม</text><text x="315" y="129" text-anchor="middle" fill="#8a8680" font-size="12">Prep</text>
+    <rect x="220" y="210" width="190" height="160" rx="10" fill="rgba(244,241,234,0.06)" stroke="rgba(244,241,234,0.2)"/>
+    <text x="315" y="285" text-anchor="middle">ล้าง + บ่อดักไขมัน</text><text x="315" y="309" text-anchor="middle" fill="#8a8680" font-size="12">Wash</text>
+    <rect x="430" y="30" width="180" height="230" rx="10" fill="rgba(219,169,58,0.14)" stroke="#dba93a"/>
+    <text x="520" y="135" text-anchor="middle">ปรุง</text><text x="520" y="159" text-anchor="middle" fill="#dba93a" font-size="12">Cook · ดูดควัน · แก๊ส</text>
+    <rect x="430" y="280" width="180" height="90" rx="10" fill="rgba(244,241,234,0.06)" stroke="rgba(244,241,234,0.2)"/>
+    <text x="520" y="320" text-anchor="middle">ส่งอาหาร</text><text x="520" y="344" text-anchor="middle" fill="#8a8680" font-size="12">Pass</text>
+  </g>
+  <g fill="none" stroke="#dba93a" stroke-width="2" stroke-dasharray="6 6">
+    <path d="M115 140 V160"/><path d="M200 230 H220 V120"/><path d="M410 110 H430"/><path d="M520 260 V280"/>
+  </g>
+</svg>
+      <div class="ks-plan-cap"><span>ตัวอย่างการแบ่งโซนครัว</span><span>ผังจริงออกแบบตามเมนูและพื้นที่ของแต่ละร้าน</span></div>
+    </div>
+    <div class="vp-text">
+      <p class="vp-lead">ครัวที่วางผิดตั้งแต่แรก แก้ทีหลังแพงเสมอ Kitchen Setup ของ PenguinX ดูแลครัวร้านอาหารและคาเฟ่<em>ตั้งแต่ออกแบบผัง เลือกอุปกรณ์ จัดหา ไปจนติดตั้ง ในสัญญาเดียว</em> คุณคุยกับทีมเดียว ไม่ต้องประสานผู้รับเหมาหลายเจ้าเอง</p>
+      <div class="vp-benefits">
+        <div class="vp-benefit"><div class="vp-b-num">01</div><div><div class="vp-b-h">ผังที่ออกแบบจากการทำงานจริงของร้าน</div><div class="vp-b-d">วางเส้นทางตั้งแต่รับวัตถุดิบ เตรียม ปรุง ส่งอาหาร ไปจนล้าง ให้เหมาะกับเมนูและพื้นที่ รวมถึงครัวขนาดเล็ก</div></div></div>
+        <div class="vp-benefit"><div class="vp-b-num">02</div><div><div class="vp-b-h">วางระบบก่อนซื้ออุปกรณ์</div><div class="vp-b-d">ระบบแก๊ส ดูดควัน น้ำ ไฟ และท่อระบาย ถูกคิดตั้งแต่ขั้นออกแบบ ไม่ต้องรื้อแก้หลังซื้อเครื่องมาแล้ว</div></div></div>
+        <div class="vp-benefit"><div class="vp-b-num">03</div><div><div class="vp-b-h">ทีมเดียวรับผิดชอบตั้งแต่ต้นจนจบ</div><div class="vp-b-d">ออกแบบ จัดหา และติดตั้งในสัญญาเดียว ร่วมกับพาร์ทเนอร์ผู้ผลิตอุปกรณ์ครัวเชิงพาณิชย์</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pg-stats">
+  <div class="pg-stats-grid">
+    <div class="pg-stat"><div class="num">13+</div><div class="lbl">ปีในธุรกิจร้านอาหาร</div></div>
+    <div class="pg-stat"><div class="num">5,000+</div><div class="lbl">ผู้ประกอบการที่ผ่านหลักสูตร RBA</div></div>
+    <div class="pg-stat"><div class="num">1.95M+</div><div class="lbl">ผู้ติดตาม Torpenguin</div></div>
+    <div class="pg-stat"><div class="num">52</div><div class="lbl">จังหวัดในคอมมูนิตี้ของเรา</div></div>
+  </div>
+</section>
+
+<section class="pg-section">
+  <div class="pg-section-head">
+    <div>
+      <div class="pg-section-num">02 / Why it matters</div>
+      <h2 class="pg-section-title">The kitchen sets your costs.</h2>
+    </div>
+    <div class="pg-section-meta">ครัวกำหนดต้นทุนของร้าน</div>
+  </div>
+  <div class="pg-grid cols-2 ks-stack">
+    <div class="pg-item"><div class="pg-item-title">ระบบที่มักถูกมองข้าม</div><div class="pg-item-sub">ระบบแก๊ส ระบบดูดควัน และท่อต่างๆ ควรวางแผนก่อนเลือกซื้ออุปกรณ์ ถ้าคิดทีหลัง มักต้องรื้อหรือเดินระบบใหม่ ซึ่งเสียทั้งเงินและเวลาเปิดร้าน</div></div>
+    <div class="pg-item"><div class="pg-item-title">ออกแบบให้ทำงานได้จริงและถูกสุขลักษณะ</div><div class="pg-item-sub">เราออกแบบโดยคำนึงถึงเกณฑ์สุขาภิบาลอาหารตั้งแต่แรก เช่น อ่างล้างมือ ท่อระบายน้ำที่ระบายได้ดี และบ่อดักเศษอาหารและไขมัน ผู้ก่อตั้ง PenguinX เรียนจบสถาปัตยกรรมศาสตร์ (สจล.) และปริญญาโทด้าน Facilities Management</div></div>
+  </div>
+</section>
+
+<section class="pg-section">
+  <div class="pg-section-head">
+    <div>
+      <div class="pg-section-num">03 / How it works</div>
+      <h2 class="pg-section-title">How it works.</h2>
+    </div>
+    <div class="pg-section-meta">ขั้นตอนการทำงาน</div>
+  </div>
+  <div class="pg-grid cols-4 ks-stack">
+    <div class="pg-item"><div class="pg-item-tag">STEP 01</div><div class="pg-item-title">คุยโจทย์</div><div class="pg-item-sub">เมนู จำนวนที่นั่ง ปริมาณการขาย พื้นที่ และงบประมาณ</div></div>
+    <div class="pg-item"><div class="pg-item-tag">STEP 02</div><div class="pg-item-title">ออกแบบผังและระบบ</div><div class="pg-item-sub">ผังครัว ระบบแก๊ส ดูดควัน น้ำ ไฟ และท่อระบาย</div></div>
+    <div class="pg-item"><div class="pg-item-tag">STEP 03</div><div class="pg-item-title">เลือกและจัดหาอุปกรณ์</div><div class="pg-item-sub">อุปกรณ์ครัวเชิงพาณิชย์ที่เหมาะกับเมนูและงบของคุณ</div></div>
+    <div class="pg-item"><div class="pg-item-tag">STEP 04</div><div class="pg-item-title">ติดตั้งและส่งมอบ</div><div class="pg-item-sub">ติดตั้งและทดสอบระบบให้พร้อมก่อนเปิดร้าน</div></div>
+  </div>
+</section>
+
+<section class="pg-section" id="faq">
+  <div class="pg-section-head">
+    <div>
+      <div class="pg-section-num">04 / FAQ</div>
+      <h2 class="pg-section-title">Questions owners ask.</h2>
+    </div>
+  </div>
+  <details class="pg-faq"><summary>ออกแบบครัวร้านอาหารราคาเท่าไหร่</summary><p>ขึ้นกับขนาดพื้นที่ เมนู และอุปกรณ์ที่ต้องใช้ เราประเมินราคาให้หลังคุยโจทย์และดูพื้นที่ครัวของคุณ</p></details>
+  <details class="pg-faq"><summary>ครัวพื้นที่เล็กทำได้ไหม</summary><p>ครัวยิ่งเล็กยิ่งต้องวางผังให้ดี เพราะทุกตารางเมตรมีต้นทุน บอกขนาดพื้นที่และเมนูมา แล้วเราจะบอกว่าทำอะไรได้บ้าง</p></details>
+  <details class="pg-faq"><summary>ใช้อุปกรณ์ครัวยี่ห้ออะไร</summary><p>เราทำงานร่วมกับพาร์ทเนอร์ผู้ผลิตอุปกรณ์ครัวเชิงพาณิชย์ และเลือกอุปกรณ์ตามเมนู ปริมาณการขาย และงบของคุณ</p></details>
+  <details class="pg-faq"><summary>ช่วยให้ครัวผ่านเกณฑ์สุขาภิบาลอาหารไหม</summary><p>เราออกแบบโดยคำนึงถึงเกณฑ์สุขาภิบาลอาหารตั้งแต่แรก เช่น อ่างล้างมือ ท่อระบายน้ำ และบ่อดักไขมัน ส่วนการตรวจและอนุญาตเป็นอำนาจของหน่วยงานท้องถิ่น</p></details>
+  <details class="pg-faq"><summary>ต่างจากร้านขายอุปกรณ์ครัวอย่างไร</summary><p>ร้านขายอุปกรณ์ขายเครื่อง เราดูทั้งครัว ตั้งแต่ผัง ระบบ อุปกรณ์ จนติดตั้ง ให้ทุกอย่างทำงานร่วมกันได้ และคุณคุยกับทีมเดียวตลอดโปรเจกต์</p></details>
+</section>
+
+<section class="ks-form-wrap" id="contact">
+  <div class="pg-section-num">05 / ขอใบเสนอราคา</div>
+  <h2 class="pg-section-title">Tell us about your kitchen.</h2>
+  <p class="ks-note">เล่าเรื่องร้านและพื้นที่ครัวของคุณ ทีมงานจะติดต่อกลับเพื่อนัดคุยและประเมินราคา</p>
+  <form class="lead-form" id="leadForm" novalidate>
+    <input type="hidden" name="services" value="Kitchen Setup">
+    <div class="lead-grid">
+      <label><span>ชื่อ</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+      <label><span>ชื่อร้าน / บริษัท</span><input name="company" type="text" autocomplete="organization" maxlength="160"></label>
+      <label><span>อีเมล</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label><span>โทรศัพท์ / LINE ID</span><input name="phone" type="text" autocomplete="tel" maxlength="60"></label>
+      <label><span>ประเภทร้าน</span>
+        <select name="business_type" required>
+          <option value="" disabled selected>เลือก…</option>
+          <option value="Restaurant">ร้านอาหาร</option>
+          <option value="Cafe">คาเฟ่ / ร้านเครื่องดื่ม</option>
+          <option value="Cloud kitchen">ครัวกลาง / Cloud kitchen</option>
+          <option value="Hotel / chain">โรงแรม / เชนร้านอาหาร</option>
+          <option value="Other">อื่น ๆ</option>
+        </select>
+      </label>
+      <label><span>งบประมาณครัว (ไม่บังคับ)</span>
+        <select name="budget">
+          <option value="">ยังไม่แน่ใจ</option>
+          <option value="Under THB 300,000">ต่ำกว่า 300,000 บาท</option>
+          <option value="THB 300,000-1,000,000">300,000–1,000,000 บาท</option>
+          <option value="Over THB 1,000,000">มากกว่า 1,000,000 บาท</option>
+        </select>
+      </label>
+      <label class="lead-wide"><span>พื้นที่ครัวประมาณเท่าไหร่ ขายเมนูแบบไหน และอยากเปิดร้านเมื่อไหร่</span><textarea name="message" rows="4" maxlength="3000"></textarea></label>
+    </div>
+    <input class="lead-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="cta-btn" id="cta-lead-submit">ขอใบเสนอราคา</button>
+    <p class="lead-status" role="status" aria-live="polite"></p>
+    <span hidden data-msg="sending">กำลังส่ง…</span>
+    <span hidden data-msg="success">ขอบคุณที่ติดต่อเรา ทีมงานจะติดต่อกลับภายใน 1 วันทำการ</span>
+    <span hidden data-msg="invalid">กรุณากรอกชื่อและอีเมลให้ถูกต้อง</span>
+    <span hidden data-msg="fallback">กำลังเปิดแอปอีเมลเพื่อให้คุณส่งข้อมูลถึงเราโดยตรง</span>
+  </form>
+  <p class="ks-note lead-privacy">เราใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องที่คุณสอบถามเท่านั้น <a href="/privacy.html" style="color:var(--accent)">นโยบายความเป็นส่วนตัว</a></p>
+  <script src="/lead-form.js" defer></script>
+</section>
+
+<section class="pg-next">
+  <a href="/th/" class="pg-back">↑ กลับไป PenguinX</a>
+</section>
+
+</body>
+</html>
