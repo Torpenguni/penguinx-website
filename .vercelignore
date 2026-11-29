@@ -9,3 +9,7 @@ preview-*.html
 **/preview-*.html
 **/_template.html
 _template.html
+# รูปต้นฉบับและรูปที่หน้าเว็บไม่ได้ใช้ เก็บไว้ใน repo แต่ไม่ขึ้นเว็บ
+# ทุก deploy เก็บไฟล์ทั้งชุดซ้ำอีกรอบ รูปพวกนี้ 121 MB เคยทำให้ Deployment Storage เกือบเต็ม 10 GB
+_media-source/
+__pycache__/
