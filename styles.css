@@ -441,6 +441,8 @@ section{padding:80px 32px;position:relative}
   background:rgba(0,0,0,0.1);
   border:1px solid rgba(0,0,0,0.1);
 }
+/* บริการที่ 7 อยู่แถวสุดท้ายคนเดียว ให้กว้างเต็มแถวแทนการปล่อยช่องว่าง 2 ช่อง */
+.service-grid .s-wide{grid-column:1/-1}
 .service-card{
   background:var(--accent);
   padding:22px 22px 20px;

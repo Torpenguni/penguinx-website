@@ -33,7 +33,8 @@ LANGS = {
                     'ecosystem/education.html', 'ecosystem/solution.html',
                     # 6 หน้าบริการเป็นชั้นตัวตนบริษัท ต้องมีครบทุกภาษา (พ.ย. 2026)
                     'services/exhibit-and-meet.html', 'services/co-host-seminars.html', 'services/brand-storytelling.html',
-                    'services/market-testing.html', 'services/partner-matching.html', 'services/team-training.html')},
+                    'services/market-testing.html', 'services/partner-matching.html', 'services/team-training.html',
+                    'services/franchise-growth.html')},
     # จีนตัวเต็มสำหรับไต้หวันและฮ่องกง (ทั้งสองที่ใช้ Google เป็นหลัก)
     # ไม่มีไฟล์แปลของตัวเอง: สร้างจากคำแปลจีนตัวย่อ (fromLang) แล้วแปลงตัวอักษร
     # ด้วย OpenCC แบบ s2twp (ตัวเต็มไต้หวัน + ปรับศัพท์ เช่น 视频→影片 软件→軟體)
@@ -45,7 +46,8 @@ LANGS = {
                          'ecosystem/media.html', 'ecosystem/event.html',
                          'ecosystem/education.html', 'ecosystem/solution.html',
                          'services/exhibit-and-meet.html', 'services/co-host-seminars.html', 'services/brand-storytelling.html',
-                         'services/market-testing.html', 'services/partner-matching.html', 'services/team-training.html')},
+                         'services/market-testing.html', 'services/partner-matching.html', 'services/team-training.html',
+                    'services/franchise-growth.html')},
 }
 
 # ศัพท์ธุรกิจแบบจีนแผ่นดินใหญ่ที่ OpenCC ไม่เปลี่ยน แต่คนไต้หวันใช้อีกคำ
