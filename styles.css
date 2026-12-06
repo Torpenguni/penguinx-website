@@ -2884,3 +2884,11 @@ section{padding-top:56px;padding-bottom:56px}
 @media (max-width:900px){.shorts{padding-bottom:20px}.faq-home{padding-top:36px}}
 /* ป้ายความยาวคลิปย้ายไปมุมบนซ้าย ไม่ให้ทับชื่อคลิป 2 บรรทัด */
 .short-duration{top:12px;bottom:auto}
+
+/* บทความ Insights: รูปพร้อมเครดิต และกล่องเปิดเผยข้อมูล */
+.article-body figure{margin:32px 0}
+.article-body figure img{margin:0}
+.article-body figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--ink-mute)}
+.article-body .ins-note{font-size:15px;line-height:1.7;color:var(--ink-mute);border-left:2px solid var(--line);padding:4px 0 4px 16px;margin:28px 0}
+.article-body .ins-counter p{margin-bottom:12px}
+.article-body .ins-counter p:last-child{margin-bottom:0}
